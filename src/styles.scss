@@ -2,12 +2,34 @@
 
 /* 1. Reset & box-sizing */
 *,
+:root {
+  /* Sapphire Nightfall Whisper palette */
+  --color-whisper-50:  #ffffff;
+  --color-whisper-100: #f4f6f9;
+  --color-whisper-200: #e9edf3;
+  --color-whisper-300: #cfd9e3;
+
+  --color-nightfall-500: #405060;
+  --color-nightfall-600: #2f3e51;
+  --color-nightfall-700: #1f2d42;
+
+  --color-sapphire-800:   #0f1c33;
+  --color-sapphire-900:   #0a1324;
+
+  --color-accent-amber: #57ffff;
+  --color-accent-crimson: #39a1e6;
+  --color-accent-emerald: #2a9d8f;
+}
 *::before,
 *::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
+/* 2. Optional: utility classes */
+.bg-whisper { background-color: var(--color-whisper-100); }
+.text-nightfall { color: var(--color-nightfall-500); }
+.text-sapphire { color: var(--color-sapphire-800); }
 
 /* 2. Base html/body settings */
 html,

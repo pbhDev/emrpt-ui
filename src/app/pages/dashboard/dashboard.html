@@ -1,0 +1,29 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <header class="dashboard-header">
+    <div class="logo">EMRPT</div>
+    <div class="header-right">
+      <span class="icon bell" title="Notifications"></span>
+      <span class="icon envelope" title="Messages"></span>
+      <span class="user-name">{{ userName }}</span>
+      <button class="btn-logout" (click)="logout()">Log Out</button>
+    </div>
+  </header>
+
+  <!-- Content area -->
+  <div class="dashboard-content">
+    <!-- Side panel -->
+    <nav class="side-panel">
+      <ul>
+        <li><a routerLink="/dashboard/overview">Overview</a></li>
+        <li><a routerLink="/dashboard/employees">Employees</a></li>
+        <!-- add more later -->
+      </ul>
+    </nav>
+
+    <!-- Main panel -->
+    <main class="main-panel">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

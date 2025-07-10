@@ -36,3 +36,13 @@ app-root {
 .mt-4 {
   margin-top: 1rem !important;
 }
+
+.container {
+  background: var(--color-whisper-200);
+  color: var(--color-nightfall-700);
+}
+
+.button {
+  background: var(--color-accent-emerald);
+  &:hover { background: var(--color-accent-crimson); }
+}
