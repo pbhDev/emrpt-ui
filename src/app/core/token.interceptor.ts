@@ -24,6 +24,8 @@ export class TokenInterceptor implements HttpInterceptor {
         setHeaders: { Authorization: `Bearer ${token}` }
       });
     }
+    if(token) {console.log("req cloned the token");}
+
     return next.handle(req);
   }
 }

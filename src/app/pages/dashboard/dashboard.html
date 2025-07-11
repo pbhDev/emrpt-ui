@@ -18,11 +18,23 @@
         <li><a routerLink="/dashboard/overview">Overview</a></li>
         <li><a routerLink="/dashboard/employees">Employees</a></li>
         <!-- add more later -->
+        <div class="manage-employees">
+          <button (click)="toggleMenu()">
+            PT Management ▼
+          </button>
+          <ul *ngIf="menuOpen">
+            <li (click)="onSelect('add')"> Add</li>
+<!--            <li><a routerLink="/employees/new">Add</a></li>-->
+            <li (click)="onSelect('edit')">Edit</li>
+            <li (click)="onSelect('delete')">Delete</li>
+          </ul>
+        </div>
       </ul>
     </nav>
 
     <!-- Main panel -->
     <main class="main-panel">
+<!--      <app-employee-create *ngIf="formShow"></app-employee-create>-->
       <router-outlet></router-outlet>
     </main>
   </div>

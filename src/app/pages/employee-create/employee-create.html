@@ -1,0 +1,70 @@
+<div class="form-container">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h2>Add New Employee</h2>
+
+    <div class="two-col">
+      <label>
+        First Name *
+        <input formControlName="firstName" type="text" />
+      </label>
+      <label>
+        Middle Name
+        <input formControlName="middleName" type="text" />
+      </label>
+    </div>
+
+    <div class="two-col">
+      <label>
+        Last Name *
+        <input formControlName="lastName" type="text" />
+      </label>
+      <label>
+        Date of Birth
+        <input formControlName="dateOfBirth" type="date" />
+      </label>
+    </div>
+
+    <label>
+      Gender
+      <select formControlName="gender">
+        <option *ngFor="let g of genders" [value]="g">{{ g }}</option>
+      </select>
+    </label>
+
+    <div class="two-col">
+      <label>
+        Username *
+        <input formControlName="username" type="text" />
+      </label>
+      <label>
+        Password *
+        <input formControlName="password" type="password" />
+      </label>
+    </div>
+
+    <div class="two-col">
+      <label>
+        Email
+        <input formControlName="email" type="email" />
+      </label>
+      <label>
+        Phone
+        <input formControlName="phone" type="tel" />
+      </label>
+    </div>
+
+    <label>
+      Role *
+      <select formControlName="roleName">
+        <option *ngFor="let r of roles" [value]="r">{{ r }}</option>
+      </select>
+    </label>
+
+    <label class="checkbox">
+      <input formControlName="isActive" type="checkbox" />
+      Active
+    </label>
+
+    <button type="submit">Create Employee</button>
+  </form>
+</div>

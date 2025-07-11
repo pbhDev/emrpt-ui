@@ -5,8 +5,8 @@
 :root {
   /* Sapphire Nightfall Whisper palette */
   --color-whisper-50:  #ffffff;
-  --color-whisper-100: #f4f6f9;
-  --color-whisper-200: #e9edf3;
+  --color-whisper-100: #ffffff;
+  --color-whisper-200: rgba(57, 161, 230, 0.12);
   --color-whisper-300: #cfd9e3;
 
   --color-nightfall-500: #405060;
@@ -38,7 +38,7 @@ body {
   width: 100%;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   "Helvetica Neue", Arial, sans-serif;
-  background-color: #f9fafb;
+  background-color: #ffffff;
   color: #1f2937;
 }
 /* Light gray background */
