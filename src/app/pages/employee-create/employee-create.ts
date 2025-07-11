@@ -56,8 +56,8 @@ export class EmployeeCreate {
     this.service.create(dto).subscribe({
       next: () => {
         // optionally show a toast
-        // this.router.navigate(['/dashboard']);
-        this.formShow = false;
+        this.router.navigate(['/dashboard']);
+        //this.formShow = false;
       },
       error: err => {
         console.error(err);
