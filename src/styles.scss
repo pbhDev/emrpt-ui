@@ -17,8 +17,8 @@
   --color-sapphire-900:   #0a1324;
 
   --color-accent-amber: #57ffff;
-  --color-accent-crimson: #39a1e6;
-  --color-accent-emerald: #2a9d8f;
+  --color-accent-emerald: #39a1e6;
+  --color-accent-crimson: #2a9d8f;
 }
 *::before,
 *::after {
@@ -40,6 +40,7 @@ body {
   "Helvetica Neue", Arial, sans-serif;
   background-color: #ffffff;
   color: #1f2937;
+  overflow-x: hidden;
 }
 /* Light gray background */
 /* Dark gray text */
