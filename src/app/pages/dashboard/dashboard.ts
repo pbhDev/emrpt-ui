@@ -3,11 +3,13 @@ import { CommonModule } from '@angular/common';
 import {Router, RouterModule, RouterOutlet} from '@angular/router';
 import { AuthService} from '../../core/auth';
 import {EmployeeCreate} from '../employee-create/employee-create';
+import {MatButton} from '@angular/material/button';
+import {MatToolbar} from '@angular/material/toolbar';
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterModule, EmployeeCreate],
+  imports: [CommonModule, RouterOutlet, RouterModule, MatButton, MatToolbar],
   templateUrl: './dashboard.html',
   styleUrl: './dashboard.scss'
 })

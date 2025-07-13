@@ -47,7 +47,9 @@
     width: 100%;
     padding: 0.75rem;
     //background: #4f46e5;
-    background: var(--color-accent-emerald);
+    //background: var(--color-accent-emerald);
+    background: var(--color-nightfall-300);
+
     color: white;
     border: none;
     border-radius: 0.375rem;
@@ -58,6 +60,9 @@
     //&:hover {
     //  background: #4338ca;
     //}
-    &:hover { background: var(--color-accent-crimson); }
+    &:hover {
+      //background: var(--color-accent-crimson);
+      background: var(--color-accent-emerald);
+    }
   }
 }

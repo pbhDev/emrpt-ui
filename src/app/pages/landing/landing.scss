@@ -73,13 +73,11 @@
 //}
 
 
-
-
 .landing-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
-  background: var(--color-whisper-200);
+  //background: var(--color-whisper-200);
   color: var(--color-nightfall-700);
 }
 
@@ -89,7 +87,10 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: rgba(255, 255, 255, 0.9);
+  //background: var(--color-nightfall-500);
+  //background:  var(--color-accent-emerald);
+  //background: var(--color-whisper-200); rgba(57, 126, 230, 0.44)
+  background: rgba(57, 126, 230, 0.9);
   position: absolute;
   width: 97%;
   z-index: 10;
@@ -115,7 +116,6 @@
   position: relative;
   flex: 1;
   background: url('../../../../public/assets/landing1-bg.jpeg') center/cover no-repeat;
-
 
   .overlay {
     position: absolute;
@@ -145,7 +145,9 @@
     }
 
     button {
-      background: var(--color-accent-emerald); //#4f46e5; // indigo
+      //background: var(--color-whisper-200); //#4f46e5; // indigo
+     // background: #fff;
+      background: var(--color-nightfall-300);
       color: #fff;
       border: none;
       padding: 0.75rem 2rem;
@@ -156,7 +158,8 @@
       transition: background 0.2s;
 
       &:hover {
-        background: var(--color-accent-crimson); //background: #4338ca;
+      background: var(--color-accent-emerald); //background: #4338ca;
+      //background: var(--color-whisper-200);
       }
     }
   }

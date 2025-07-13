@@ -1,4 +1,14 @@
 /* You can add global styles to this file, and also import other style files */
+//@import '@angular/material;
+@use '@angular/material' as mat;
+
+// 2. Import the specific prebuilt theme file
+@use '@angular/material/prebuilt-themes/azure-blue.css' as prebuilt;
+
+
+
+// Optional: Include all Material typography styles
+@include mat.core();
 
 /* 1. Reset & box-sizing */
 *,
@@ -6,9 +16,10 @@
   /* Sapphire Nightfall Whisper palette */
   --color-whisper-50:  #ffffff;
   --color-whisper-100: #ffffff;
-  --color-whisper-200: rgba(57, 161, 230, 0.12);
+  --color-whisper-200: rgba(57, 126, 230, 0.44);
   --color-whisper-300: #cfd9e3;
 
+  --color-nightfall-300: rgba(64, 80, 96, 0.8);
   --color-nightfall-500: #405060;
   --color-nightfall-600: #2f3e51;
   --color-nightfall-700: #1f2d42;
@@ -20,42 +31,57 @@
   --color-accent-emerald: #39a1e6;
   --color-accent-crimson: #2a9d8f;
 }
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-/* 2. Optional: utility classes */
-.bg-whisper { background-color: var(--color-whisper-100); }
-.text-nightfall { color: var(--color-nightfall-500); }
-.text-sapphire { color: var(--color-sapphire-800); }
 
-/* 2. Base html/body settings */
-html,
-body {
+html, body {
   height: 100%;
-  width: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-  "Helvetica Neue", Arial, sans-serif;
-  background-color: #ffffff;
-  color: #1f2937;
-  overflow-x: hidden;
-}
-/* Light gray background */
-/* Dark gray text */
 
-/* 3. Make sure your root component spans full height */
-app-root {
-  display: block;
-  min-height: 100vh;
+}
+body {
+  //background-color:mat.get-color-from-palette(prebuilt.$azure-blue-500);
+  margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif;
+
 }
 
-/* 4. Global utility classes (optional) */
-.text-center {
-  text-align: center !important;
-}
+//
+//*::before,
+//*::after {
+//  margin: 0;
+//  padding: 0;
+//  box-sizing: border-box;
+//}
+///* 2. Optional: utility classes */
+//.bg-whisper { background-color: var(--color-whisper-100); }
+//.text-nightfall { color: var(--color-nightfall-500); }
+//.text-sapphire { color: var(--color-sapphire-800); }
+//
+///* 2. Base html/body settings */
+//html,
+//body {
+//  height: 100%;
+//  width: 100%;
+//  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+//  "Helvetica Neue", Arial, sans-serif;
+//  background-color: #ffffff;
+//  color: #1f2937;
+//  overflow-x: hidden;
+//}
+///* Light gray background */
+///* Dark gray text */
+//
+///* 3. Make sure your root component spans full height */
+//app-root {
+//  display: block;
+//  min-height: 100vh;
+//}
+//
+///* 4. Global utility classes (optional) */
+//.text-center {
+//  text-align: center !important;
+//}
+//
+//.mt-4 {
+//  margin-top: 1rem !important;
+//}
 
-.mt-4 {
-  margin-top: 1rem !important;
-}
+//html, body { height: 100%; }
+//body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
