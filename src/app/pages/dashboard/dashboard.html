@@ -15,9 +15,15 @@
     <!-- Side panel -->
     <nav class="side-panel">
       <ul>
-        <li><a routerLink="/dashboard/overview">Overview</a></li>
-        <li><a routerLink="/dashboard/employees">Employees</a></li>
+        <li><button (click)="onItemClicked('Scheduling')">
+          Scheduling
+        </button></li>
+        <li><button (click)="onItemClicked('Patients')">
+          Patients
+        </button></li>
         <!-- add more later -->
+
+
         <div class="manage-employees">
           <button (click)="toggleMenu()">
             PT Management ▼
@@ -34,7 +40,7 @@
 
     <!-- Main panel -->
     <main class="main-panel">
-<!--      <app-employee-create *ngIf="formShow"></app-employee-create>-->
+      <app-main-panel [formSelectedMain]="formSelectedDash"></app-main-panel>
       <router-outlet></router-outlet>
     </main>
   </div>

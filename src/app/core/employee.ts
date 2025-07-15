@@ -18,11 +18,13 @@ export interface EmployeeDto {
 
 @Injectable({ providedIn: 'root' })
 export class EmployeeService {
-  private base = '/api/auth/employees';
+  private base = '/api/auth/dashboard/employees';
+
 
   constructor(private http: HttpClient) {}
 
   create(employee: EmployeeDto): Observable<EmployeeDto> {
+    console.log("from employee service:" + this.base);
     return this.http.post<EmployeeDto>(this.base, employee);
   }
 }

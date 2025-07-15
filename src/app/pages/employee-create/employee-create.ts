@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
@@ -6,16 +6,24 @@ import { RouterModule, Router } from '@angular/router';
 import { EmployeeService, EmployeeDto } from '../../core/employee';
 import {NonNullAssert} from '@angular/compiler';
 import  {FormGroup} from '@angular/forms';
+import {HTTP_INTERCEPTORS} from '@angular/common/http';
+import {TokenInterceptor} from '../../core/token.interceptor';
 
 @Component({
   selector: 'app-employee-create',
   standalone: true,
   imports: [ReactiveFormsModule, RouterModule, CommonModule,],
   templateUrl: './employee-create.html',
-  styleUrls: ['./employee-create.scss']
+  styleUrls: ['./employee-create.scss'],
+  providers: [{
+    provide: HTTP_INTERCEPTORS,
+    useClass: TokenInterceptor,
+    multi: true
+  }]
 })
 export class EmployeeCreate {
   form!: FormGroup;
+  @Output() formSelectedAfterSubmit = new EventEmitter<string>();
   constructor(
     private fb: FormBuilder,
     private service: EmployeeService,
@@ -45,6 +53,10 @@ export class EmployeeCreate {
     'RECEPTIONIST','BILLING_STAFF','OTHER'
   ];
 
+  sendDataToMain(data:string){
+    this.formSelectedAfterSubmit.emit(data);
+  }
+
   onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -55,8 +67,10 @@ export class EmployeeCreate {
     // const dto: EmployeeDto = this.form.value;
     this.service.create(dto).subscribe({
       next: () => {
+        this.form.reset();
+        this.sendDataToMain('Scheduling');
         // optionally show a toast
-        this.router.navigate(['/dashboard']);
+        //this.router.navigate(['/dashboard']);
         //this.formShow = false;
       },
       error: err => {

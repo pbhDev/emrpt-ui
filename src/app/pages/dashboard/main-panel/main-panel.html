@@ -1,0 +1,9 @@
+
+@if(formSelectedMain === 'Patients'){
+  <app-patients></app-patients>
+}@else if(formSelectedMain === 'Scheduling'){
+  <app-scheduling></app-scheduling>
+}@else if(formSelectedMain === 'Employees'){
+  <app-employee-create (formSelectedAfterSubmit)="handleChildData($event)"></app-employee-create>
+}
+

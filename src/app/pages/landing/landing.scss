@@ -1,83 +1,10 @@
-//// src/app/pages/landing/landing.component.scss
-//
-//.landing-container {
-//  display: flex;
-//  flex-direction: column;
-//  align-items: center;
-//  justify-content: center;
-//  height: 100vh;
-//  //background-color: #f7fafc;
-//  background-color: var(--color-whisper-200);
-//}
-//
-//.landing-header {
-//  font-size: 2.5rem;
-//  margin-bottom: 2rem;
-//  //color: #2d3748;
-//  color: var(--color-sapphire-dark);
-//  font-weight: bold;
-//}
-//
-//.landing-form {
-//  //background: #ffffff;
-//  background: var(--color-whisper-100);
-//  padding: 2rem;
-//  border-radius: 0.5rem;
-//  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-//  width: 300px;
-//  display: flex;
-//  flex-direction: column;
-//}
-//
-//.landing-form .form-group {
-//  margin-bottom: 1rem;
-//
-//  label {
-//    display: block;
-//    font-weight: 500;
-//    margin-bottom: 0.5rem;
-//    color: #4a5568;
-//  }
-//
-//  input {
-//    width: 100%;
-//    padding: 0.5rem;
-//    //border: 1px solid #e2e8f0;
-//    border: 1px solid var(--color-whisper-300);
-//    border-radius: 0.25rem;
-//    font-size: 1rem;
-//  }
-//}
-//
-//.landing-form button {
-//  padding: 0.75rem;
-//  //background-color: #2b6cb0;
-//  background-color: var(--color-accent-indigo);
-//  color: #ffffff;
-//  font-weight: 600;
-//  border: none;
-//  border-radius: 0.25rem;
-//  cursor: pointer;
-//  transition: background-color 0.2s ease-in-out;
-//
-//  &:hover {
-//    background-color: var(--color-sapphire-light);
-//  }
-//}
-//
-//.landing-form .error {
-//  margin-top: 1rem;
-//  //color: #e53e3e;
-//  color: var(--color-accent-crimson);
-//  font-size: 0.875rem;
-//}
-
-
 .landing-container {
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   //background: var(--color-whisper-200);
+  //color: var(--color-nightfall-700);
+  background: var(--color-whisper-200);
   color: var(--color-nightfall-700);
 }
 
@@ -87,13 +14,14 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  //background: var(--color-nightfall-500);
-  //background:  var(--color-accent-emerald);
-  //background: var(--color-whisper-200); rgba(57, 126, 230, 0.44)
-  background: rgba(57, 126, 230, 0.9);
-  position: absolute;
-  width: 97%;
-  z-index: 10;
+  //position: absolute;
+  //width: 97%;
+  //z-index: 10;
+ /* keep in flow so it pushes hero down */
+  position: relative;
+  z-index: 1;  /* remain above hero background but not overlapping */
+  background: var(--color-whisper-200);  /* fully opaque */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 
   .logo {
     font-size: 1.25rem;
@@ -115,6 +43,7 @@
 .hero {
   position: relative;
   flex: 1;
+  z-index: 2;
   background: url('../../../../public/assets/landing1-bg.jpeg') center/cover no-repeat;
 
   .overlay {
@@ -145,21 +74,21 @@
     }
 
     button {
-      //background: var(--color-whisper-200); //#4f46e5; // indigo
-     // background: #fff;
-      background: var(--color-nightfall-300);
-      color: #fff;
+      //background: var(--color-whisper-200);
+      background: rgba(57, 126, 230, 0.61);
+      z-index: 1;
+      color: #000;
       border: none;
       padding: 0.75rem 2rem;
       font-size: 1rem;
       border-radius: 9999px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
       cursor: pointer;
       transition: background 0.2s;
 
       &:hover {
       background: var(--color-accent-emerald); //background: #4338ca;
-      //background: var(--color-whisper-200);
+
       }
     }
   }

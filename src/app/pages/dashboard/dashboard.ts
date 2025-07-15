@@ -1,21 +1,35 @@
-import { Component } from '@angular/core';
+import { Component, output, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import {Router, RouterModule, RouterOutlet} from '@angular/router';
 import { AuthService} from '../../core/auth';
 import {EmployeeCreate} from '../employee-create/employee-create';
 import {MatButton} from '@angular/material/button';
 import {MatToolbar} from '@angular/material/toolbar';
+import {Scheduling} from './scheduling/scheduling';
+import {Patients} from './patients/patients';
+import {MainPanel} from './main-panel/main-panel';
+import {HTTP_INTERCEPTORS, HttpClientModule} from '@angular/common/http';
+import {TokenInterceptor} from '../../core/token.interceptor';
+
+
 
 @Component({
   selector: 'app-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterOutlet, RouterModule, MatButton, MatToolbar],
+  imports: [CommonModule, RouterOutlet, RouterModule,MainPanel, HttpClientModule,],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss'
+  styleUrl: './dashboard.scss',
+  providers:[ {
+    provide: HTTP_INTERCEPTORS,
+    useClass: TokenInterceptor,
+    multi: true
+  }]
+
 })
 export class DashboardComponent {
   constructor(
     public auth: AuthService,
+
     private router: Router
   ) {
 
@@ -23,8 +37,9 @@ export class DashboardComponent {
   }
   // whether the Employees Mgt menu is open
   menuOpen = false;
-  formShow = false;
 
+
+  formSelectedDash:string ='Scheduling'
   // toggle the dropdown menu
   toggleMenu() {
 
@@ -32,6 +47,11 @@ export class DashboardComponent {
       this.menuOpen = !this.menuOpen;
     }
   }
+
+  onItemClicked(item: string)  {
+    this.formSelectedDash = item;
+  }
+
 
 
   // firstName = '';
@@ -67,7 +87,10 @@ export class DashboardComponent {
       switch (action) {
         case 'add':
           // this.formShow = true;
-          this.router.navigate(['employees','new']);
+          this.onItemClicked('Employees')
+          //this.formSelectedDash = 'employees';
+          console.log('Create Employee form selected');
+          //this.router.navigate(['employees','new']);
           break;
         // TODO next: handle edit and delete...
       }
