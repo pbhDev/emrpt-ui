@@ -1,9 +1,16 @@
 
-@if(formSelectedMain === 'Patients'){
-  <app-patients></app-patients>
-}@else if(formSelectedMain === 'Scheduling'){
-  <app-scheduling></app-scheduling>
-}@else if(formSelectedMain === 'Employees'){
-  <app-employee-create (formSelectedAfterSubmit)="handleChildData($event)"></app-employee-create>
-}
+
+  <div  class="main-panel">
+    @if(formSelectedMain=== 'Patients-search'){
+      <app-search-patients-form></app-search-patients-form>
+    }@else if(formSelectedMain === 'Scheduling'){
+      <app-scheduling></app-scheduling>
+    }@else if(formSelectedMain === 'Employees'){
+      <app-employee-create (formSelectedAfterSubmit)="handleChildData($event)"></app-employee-create>
+    } @else if (formSelectedMain==='Add Insurance'){
+      <app-insurance-add-form (formSelectedAfterSubmit)="handleChildData($event)"></app-insurance-add-form>
+    }
+  </div>
+
+
 

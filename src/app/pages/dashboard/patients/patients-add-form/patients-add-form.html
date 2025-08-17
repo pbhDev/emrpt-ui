@@ -1,0 +1,194 @@
+<div class="form-container">
+  <h2>Add New Patient</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <h3>Demographics</h3>
+    <div class="three-col">
+      <label>
+        First Name *
+        <input formControlName="firstName" name="firstName" required>
+      </label>
+      <label>
+        Middle Name
+        <input formControlName="middleName" name="middleName">
+      </label>
+      <label>
+        Last Name *
+        <input formControlName="lastName" name="lastName" required>
+      </label>
+    </div>
+
+    <div class="two-col">
+      <label>
+        Date of Birth
+        <input type="date" formControlName="dateOfBirth" name="dateOfBirth">
+      </label>
+      <label>
+        Gender
+        <select formControlName="gender" name="gender">
+          <option [ngValue]="null" disabled>Select Gender</option>
+          <option value="MALE">Male</option>
+          <option value="FEMALE">Female</option>
+          <option value="OTHER">Other</option>
+        </select>
+      </label>
+    </div>
+
+    <h3>Contact Information</h3>
+    <div class="two-col">
+      <label>
+        Email
+        <input type="email" formControlName="email" name="email">
+      </label>
+      <label>
+        Phone Number
+        <input type="tel" formControlName="phoneNumber" name="phoneNumber">
+      </label>
+    </div>
+
+    <h3>Address</h3>
+    <label>
+      Address Line 1
+      <input formControlName="addressLine1" name="addressLine1">
+    </label>
+    <label>
+      Address Line 2
+      <input formControlName="addressLine2" name="addressLine2">
+    </label>
+    <div class="three-col">
+      <label>
+        City
+        <input formControlName="city" name="city">
+      </label>
+      <label>
+        State
+        <input formControlName="state" name="state">
+      </label>
+      <label>
+        Zip Code
+        <input formControlName="zipCode" name="zipCode">
+      </label>
+    </div>
+    <label>
+      Country
+      <input formControlName="country" name="country">
+    </label>
+
+    <h3>Emergency Contact</h3>
+    <div class="two-col">
+      <label>
+        Contact Name
+        <input formControlName="emergencyContactName" name="emergencyContactName">
+      </label>
+      <label>
+        Contact Phone
+        <input type="tel" formControlName="emergencyContactPhone" name="emergencyContactPhone">
+      </label>
+    </div>
+
+
+    <div class="two-col">
+
+      <!-- Left Column: Existing Insurance Search -->
+      <div class="insurance-search-section">
+        <h3>Insurances</h3>
+        <div class="search-container">
+          <label>Search for Insurance</label>
+          <input
+            type="text"
+            placeholder="Type to search..."
+            [formControl]="insuranceSearchCtrl">
+
+          <div class="search-results" *ngIf="filteredInsurances$ | async as results">
+            <div class="result-item" *ngFor="let ins of results" (click)="selectInsurance(ins)">
+              {{ ins.name }} ({{ ins.insuranceType }})
+            </div>
+          </div>
+        </div>
+
+        <div class="added-insurances-list">
+          @for (control of insurancesFormArray.controls; track i; let i = $index) {
+            <div class="added-item">
+              <span>{{ control.value.name }}</span>
+              <button type="button" (click)="removeInsurance(i)" class="remove-button">Remove</button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <!-- Right Column: New Insurance Detail Fields -->
+      <div class="physician-details-section">
+        <h3>Primary Care Physician</h3>
+        <label>
+          Job Title
+          <input formControlName="physicianJobTitle" name="physicianJobTitle">
+        </label>
+        <label>
+          First Name
+          <input formControlName="physicianFirstName" name="physicianFirstName">
+        </label>
+        <label>
+          Last Name
+          <input formControlName="physicianLastName" name="physicianLastName">
+        </label>
+      </div>
+
+    </div>
+<!--    <div class="search-container">-->
+<!--      <label>Search for Insurance</label>-->
+<!--      <input-->
+<!--        type="text"-->
+<!--        placeholder="Type to search..."-->
+<!--        [formControl]="insuranceSearchCtrl">-->
+
+<!--      <div class="search-results" *ngIf="filteredInsurances$ | async as results">-->
+<!--        <div class="result-item" *ngFor="let ins of results" (click)="selectInsurance(ins)">-->
+<!--          {{ ins.name }} ({{ ins.insuranceType }}) <&#45;&#45; click here to add-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+
+<!--    <div class="added-insurances-list">-->
+<!--      @for (control of insurancesFormArray.controls; track i; let i = $index) {-->
+<!--        <div class="added-item">-->
+<!--          <span>{{ control.value.name }}</span>-->
+<!--          <button type="button" (click)="removeInsurance(i)" class="remove-button">Remove Insurance</button>-->
+<!--        </div>-->
+<!--      }-->
+<!--    </div>-->
+
+
+
+    <h3>Administrative</h3>
+    <div class="two-col">
+      <label>
+        Status *
+        <select formControlName="status" name="status" required>
+          <option value="ACTIVE">Active</option>
+          <option value="INACTIVE">Inactive</option>
+          <option value="ARCHIVED">Archived</option>
+        </select>
+      </label>
+      <label>
+        Preferred Language
+        <input formControlName="preferredLanguage" name="preferredLanguage">
+      </label>
+    </div>
+    <label>
+      Notes
+      <textarea formControlName="notes" name="notes" rows="4"></textarea>
+    </label>
+    <label class="checkbox-label">
+      <ul>
+        <input type="checkbox" formControlName="consentSigned" name="consentSigned">
+        <span> Consent Signed</span>
+      </ul>
+    </label>
+
+    <div class="form-actions">
+      <button type="button" (click)="onCancel()" class="cancel-button">Cancel</button>
+      <button type="submit" [disabled]="form.invalid">Create Patient</button>
+    </div>
+
+  </form>
+</div>

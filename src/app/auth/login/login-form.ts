@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService} from '../../core/auth';
+import { AuthService} from '../../core/auth.service';
 import { Router } from '@angular/router';
-import {EmployeeDto} from '../../core/employee';
+import {EmployeeDto} from '../../core/employee.service';
 
 
 @Component({

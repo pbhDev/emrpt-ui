@@ -1,13 +1,13 @@
 import { Component, Output, EventEmitter } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import {CommonModule, Location} from '@angular/common';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule, Router } from '@angular/router';
 //import { createStandaloneToast } from '@angular-primitives/toast'; // optional for notifications
-import { EmployeeService, EmployeeDto } from '../../core/employee';
+import { EmployeeService, EmployeeDto } from '../../../core/employee.service';
 import {NonNullAssert} from '@angular/compiler';
 import  {FormGroup} from '@angular/forms';
-import {HTTP_INTERCEPTORS} from '@angular/common/http';
-import {TokenInterceptor} from '../../core/token.interceptor';
+import {HTTP_INTERCEPTORS, HttpClient} from '@angular/common/http';
+import {TokenInterceptor} from '../../../core/token.interceptor';
 
 @Component({
   selector: 'app-employee-create',
@@ -24,10 +24,13 @@ import {TokenInterceptor} from '../../core/token.interceptor';
 export class EmployeeCreate {
   form!: FormGroup;
   @Output() formSelectedAfterSubmit = new EventEmitter<string>();
+
   constructor(
     private fb: FormBuilder,
     private service: EmployeeService,
-    private router: Router
+    private router: Router,
+    private location: Location,
+    private http: HttpClient
   ) {}
   formShow = true;
   ngOnInit() {
@@ -56,7 +59,12 @@ export class EmployeeCreate {
   sendDataToMain(data:string){
     this.formSelectedAfterSubmit.emit(data);
   }
-
+  //TODO Create onCancel()
+  onCancel(){
+    this.form.reset();
+    // this.sendDataToMain('');
+    this.location.back();
+  }
   onSubmit() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
@@ -68,7 +76,8 @@ export class EmployeeCreate {
     this.service.create(dto).subscribe({
       next: () => {
         this.form.reset();
-        this.sendDataToMain('Scheduling');
+        // this.sendDataToMain('Scheduling');
+        this.location.back();
         // optionally show a toast
         //this.router.navigate(['/dashboard']);
         //this.formShow = false;

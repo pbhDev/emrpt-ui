@@ -14,34 +14,99 @@
   <div class="dashboard-content">
     <!-- Side panel -->
     <nav class="side-panel">
-      <ul>
-        <li><button (click)="onItemClicked('Scheduling')">
-          Scheduling
-        </button></li>
-        <li><button (click)="onItemClicked('Patients')">
+
+      <div class="manage-scheduling" >
+        <button (click)="toggleMenu('Scheduling')"  >
+          Schedule
+        </button>
+        <ul  >
+          @if(menuOpen().menuOpenScheduling){
+            <li routerLink="/dashboard/scheduling"> All Calendars</li>
+            <li (click)="toggleMenu('SelectCalendars')">
+              Select Calendars
+            </li>
+            @if(menuCalendarOpen().menuOpenSelectCalendars ){
+              @if (employeesPage; as page) {
+                <div>
+                  <ul>
+                    @for (employee of page.content; track employee.id) {
+                      <li class="employee-item">
+                        <div class="custom-checkbox">
+                          <input type="checkbox" (click)="onItemClicked(employee.id)"  [id]="employee.id" [name]="employee.id" />
+                          <label [for]="employee.id">
+                            {{ employee.firstName }} {{ employee.lastName }}
+                            ({{ employee.roleName === 'PHYSICAL_THERAPIST' ? 'PT' : employee.roleName }})
+                          </label>
+                        </div>
+                      </li>
+                    }
+                  </ul>
+                  <!-- Pagination controls -->
+                  <div class="pagination-controls">
+                    <button (click)="loadEmployeesPage(page.number - 1)" [disabled]="page.first">
+                      Previous
+                    </button>
+                    <span>Page {{ page.number + 1 }} of {{ page.totalPages }}</span>
+                    <button (click)="loadEmployeesPage(page.number + 1)" [disabled]="page.last">
+                      Next
+                    </button>
+                  </div>
+                </div>
+              } @else {
+                <!-- Loading or no data message -->
+                <div>Loading...</div>
+              }
+            }
+<!--            <li (click)="onSelectScheduling('SendMessage')">Send Message</li>-->
+          }
+        </ul>
+      </div>
+
+      <div class="manage-patients">
+        <button (click)="toggleMenu('Patients')">
           Patients
-        </button></li>
+        </button>
+        <ul  >
+          @if(menuOpen().menuOpenPatients){
+            <li routerLink="/dashboard/patients/search"> Search</li>
+            <li routerLink="/dashboard/patients/new"> Add</li>
+            <li routerLink="/dashboard/patients/send-message">Send Message</li>
+
+          }
+
+        </ul>
+      </div>
+
+
+      <ul>
+
+
         <!-- add more later -->
 
 
         <div class="manage-employees">
-          <button (click)="toggleMenu()">
-            PT Management ▼
+          <button (click)="toggleMenu('Management')">
+            Management
           </button>
-          <ul *ngIf="menuOpen">
-            <li (click)="onSelect('add')"> Add</li>
-<!--            <li><a routerLink="/employees/new">Add</a></li>-->
-            <li (click)="onSelect('edit')">Edit</li>
-            <li (click)="onSelect('delete')">Delete</li>
+          <ul  >
+            @if(menuOpen().menuOpenManagement){
+              <li routerLink="/dashboard/employees"> Add Employee</li>
+              <li (click)="onSelect('edit')">Edit Employee</li>
+              <li (click)="onSelect('delete')">Delete Employee</li>
+              <li  routerLink="/dashboard/insurance/new">Add Insurance</li>
+            }
+
           </ul>
         </div>
       </ul>
     </nav>
-
+<!--    <app-side-panel></app-side-panel>-->
     <!-- Main panel -->
-    <main class="main-panel">
-      <app-main-panel [formSelectedMain]="formSelectedDash"></app-main-panel>
+    <div class="main-panel">
+<!--      <app-main-panel [formSelectedMain]="formSelectedDash()"></app-main-panel>-->
+
       <router-outlet></router-outlet>
-    </main>
+
+    </div>
   </div>
 </div>

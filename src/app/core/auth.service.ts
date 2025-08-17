@@ -1,4 +1,4 @@
-// src/app/core/auth.ts
+// src/app/core/auth.service.ts
 
 import { Injectable }         from '@angular/core';
 import { HttpClient }         from '@angular/common/http';
@@ -39,8 +39,8 @@ export class AuthService {
       .pipe(
         tap(res => {
           const payload: any = jwtDecode(res.token);
-          console.log(payload.firstName, payload.lastName);
-          console.log('Received JWT token:', res.token);
+          //console.log(payload.firstName, payload.lastName);
+          //console.log('Received JWT token:', res.token);
           localStorage.setItem(this.tokenKey, res.token);
         }),
         catchError(err => {
@@ -54,7 +54,7 @@ export class AuthService {
 
   logout(): Observable<any> {
     localStorage.removeItem(this.tokenKey);
-    return this.http.post('/logout', {});
+    return this.http.post('/api/auth/logout', {});
   }
 
   get token(): string | null {

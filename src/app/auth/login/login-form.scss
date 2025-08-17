@@ -67,7 +67,8 @@
 
     &:hover {
       //background: var(--color-accent-crimson); //background: #4338ca;
-      background: var(--color-accent-emerald)
+      background: var(--color-accent-emerald);
+      transform: translateY(-2px);
     }
   }
 

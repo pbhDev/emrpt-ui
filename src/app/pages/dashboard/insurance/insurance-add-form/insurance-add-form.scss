@@ -1,0 +1,71 @@
+.form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  //background: #fff;
+  background: var(--color-whisper-200);
+  color: var(--color-nightfall-700);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+  h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  label {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+
+    input, select {
+      padding: 0.5rem;
+      border: 1px solid #d1d5db;
+      border-radius: 0.375rem;
+      font-size: 1rem;
+      margin-top: 0.25rem;
+    }
+  }
+
+  .checkbox {
+    flex-direction: row;
+    align-items: center;
+
+    input {
+      margin-right: 0.5rem;
+      width: auto;
+    }
+  }
+
+  button {
+    width: 100%;
+    padding: 0.75rem;
+    //background: #4f46e5;
+    //background: var(--color-accent-emerald);
+    background: var(--color-nightfall-300);
+
+    color: white;
+    border: none;
+    border-radius: 0.375rem;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+
+    //&:hover {
+    //  background: #4338ca;
+    //}
+    &:hover {
+      //background: var(--color-accent-crimson);
+      background: var(--color-accent-emerald);
+    }
+  }
+  .cancel-button {
+    color: red;
+  }
+}

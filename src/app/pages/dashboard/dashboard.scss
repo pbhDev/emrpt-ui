@@ -4,7 +4,9 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  background: var(--color-whisper-100);
+  //background: var(--color-whisper-100);
+  background: var(--color-whisper-20);
+
   color: var(--color-nightfall-700);
 }
 
@@ -58,7 +60,11 @@
       border-radius: 0.25rem;
       cursor: pointer;
       //&:hover { background: #c53030; }
-      //&:hover { background: var(--color-accent-crimson); }
+      &:hover {
+        //background: var(--color-accent-crimson);
+        background: var(--color-accent-emerald);
+        transform: translateY(-2px);
+      }
     }
   }
 }
@@ -74,22 +80,73 @@
   .side-panel {
     position: relative;        // for the absolute-positioned button
     flex: 1;                    // 1/5 of the width
-    background: #fff;
+    background: var(--color-whisper-10);//#fff;
     border-radius: 0.5rem;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
     padding: 1rem;
-
-    // the bottom-pinned button container
-    .manage-employees {
-      position: absolute;
-      bottom: 1rem;
-      left: 1rem;
-      right: 1rem;
+    .manage-scheduling {
+      position: relative;
+      //bottom: 1rem;
+      //left: 1rem;
+      //right: 1rem;
 
       button {
         width: 100%;
         padding: 0.5rem;
         border: none;
+        margin: 0.5rem 0 0;
+        //background: var(--color-whisper-400);
+        //background: var(--color-accent-emerald);
+        background: var(--color-nightfall-300);
+
+        border-radius: 0.25rem;
+        text-align: center;
+        color: white;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      // dropdown menu
+      ul, .employee-item {
+        list-style: none;
+        margin: 0.125rem 0 0;
+        padding: 0;
+        //background: #fff;
+        //background: var(--color-accent-emerald);
+        //background: var(--color-nightfall-100);
+
+        border: 1px solid var(--color-whisper-300);
+        border-radius: 0.25rem;
+
+        li, .custom-checkbox {
+          padding: 0.5rem;
+          cursor: pointer;
+
+          &:hover {
+
+            background: var(--color-accent-emerald)
+          }
+
+        }
+        .custom-checkbox {
+
+          background: #39a1e6;
+
+
+        }
+      }
+    }
+    .manage-patients {
+     // position: relative;
+      //bottom: 1rem;
+      //left: 1rem;
+      //right: 1rem;
+
+      button {
+        width: 100%;
+        padding: 0.5rem;
+        border: none;
+        margin: 0.5rem 0 0;
         //background: var(--color-whisper-400);
         //background: var(--color-accent-emerald);
         background: var(--color-nightfall-300);
@@ -104,11 +161,11 @@
       // dropdown menu
       ul {
         list-style: none;
-        margin: 0.5rem 0 0;
+        margin: 0.125rem 0 0;
         padding: 0;
         //background: #fff;
         //background: var(--color-accent-emerald);
-        background: var(--color-nightfall-300);
+        background: var(--color-nightfall-100);
 
         border: 1px solid var(--color-whisper-300);
         border-radius: 0.25rem;
@@ -116,11 +173,53 @@
         li {
           padding: 0.5rem;
           cursor: pointer;
-          //&:hover {
-          //  background: var(--color-whisper-200);
-          //}
           &:hover {
-           // background: var(--color-accent-crimson);
+
+            background: var(--color-accent-emerald)
+          }
+
+        }
+      }
+    }
+    // the bottom-pinned button container
+    .manage-employees {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      right: 1rem;
+
+      button {
+        width: 100%;
+        padding: 0.5rem;
+        border: none;
+        margin: 0.5rem 0 0;
+        //background: var(--color-whisper-400);
+        //background: var(--color-accent-emerald);
+        background: var(--color-nightfall-300);
+
+        border-radius: 0.25rem;
+        text-align: center;
+        color: white;
+        cursor: pointer;
+        font-weight: 500;
+      }
+
+      // dropdown menu
+      ul {
+        list-style: none;
+        margin: 0.125rem 0 0;
+        padding: 0;
+        //background: #fff;
+        //background: var(--color-accent-emerald);
+        background: var(--color-nightfall-100);
+
+        border: 1px solid var(--color-whisper-300);
+        border-radius: 0.25rem;
+
+        li {
+          padding: 0.5rem;
+          cursor: pointer;
+          &:hover {
 
             background: var(--color-accent-emerald)
           }

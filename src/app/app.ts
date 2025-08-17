@@ -9,11 +9,14 @@ import {TokenInterceptor} from './core/token.interceptor';
   imports: [CommonModule,RouterOutlet],
   templateUrl: './app.html',
   styleUrl: './app.scss',
-  providers: [{
+  providers: [
+    {
     provide: HTTP_INTERCEPTORS,
     useClass: TokenInterceptor,
     multi: true
-  }]
+  },
+
+  ]
 })
 export class App {
   protected title = 'emrpt-ui';

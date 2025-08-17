@@ -7,7 +7,7 @@ import {
   HttpEvent
 } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { AuthService } from './auth';  // adjust if your service path is different
+import { AuthService } from './auth.service';  // adjust if your service path is different
 
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {

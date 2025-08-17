@@ -1,0 +1,90 @@
+<div class="search-container">
+  <form [formGroup]="form" (ngSubmit)="onSearch()" >
+    <div class="inputs">
+      <label>
+        First Name
+        <input formControlName="firstName" type="text" />
+      </label>
+      <label>
+        Last Name
+        <input formControlName="lastName" type="text" />
+      </label>
+      <label>
+        DOB
+        <input formControlName="dob" type="date" />
+      </label>
+    </div>
+    <button type="submit" class="btn-search">Search</button>
+    <div class="two-col">
+      <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>
+      <label></label>
+    </div>
+  </form>
+
+  <!-- Show error message if there is one -->
+  @if(errorMsg){
+    <div  class="error-msg">
+    {{ errorMsg }}
+  </div>
+  }
+<div class="alphabet-container">
+  <!-- A–Z letter buttons -->
+  @for (letter of letters; track letter) {
+    <button class="alphabet-button" (click)="onLetter(letter)">
+      {{ letter }}
+    </button>
+  }
+
+</div>
+<div class="results-list">
+  <!-- Results list if results exist -->
+  @if (results.length){
+    @for (patient of results; track patient) {
+      <ul class="result-item">
+
+
+        <div class="info">
+          {{ patient.firstName }}
+          {{ patient.lastName }}
+          ({{ patient.dateOfBirth | date: 'MM-dd-yyyy' }})
+          – {{ patient.physicianLastName === null ? 'Dr Jessica Coto' : patient.physicianJobTitle +" "+ patient.physicianFirstName +" "+  patient.physicianLastName }}
+
+        </div>
+        <div class="actions-buttons">
+          <button class="actions-button">Schedule</button>
+          <button class="actions-button"> View</button>
+          <button class="actions-button" >Edit</button>
+        </div>
+      </ul>
+    }}
+
+
+</div>
+
+
+
+
+
+  <!--  <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>-->
+
+<!--  <div class="alpha-buttons">-->
+<!--    <button *ngFor="let L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')" (click)="onLetter(L)">-->
+<!--      {{ L }}-->
+<!--    </button>-->
+<!--  </div>-->
+
+<!--  <ul class="results-list" *ngIf="results.length">-->
+<!--    <li *ngFor="let p of results" class="result-item">-->
+<!--      <div class="info">-->
+<!--        {{ p.firstName }} {{ p.lastName }} ({{ p.dob }}) – {{ p.practitioner }}-->
+<!--      </div>-->
+<!--      <div class="actions">-->
+<!--        <button>Schedule</button>-->
+<!--        <button>View</button>-->
+<!--        <button>Edit</button>-->
+<!--      </div>-->
+<!--    </li>-->
+<!--  </ul>-->
+
+
+</div>

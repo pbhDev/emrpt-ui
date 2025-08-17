@@ -1,0 +1,291 @@
+<div class="form-container">
+  <h2>Add Insurance</h2>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <!-- Basic Information -->
+    <div class="two-col">
+      <label>
+        Name *
+        <input formControlName="name" name="name" required>
+      </label>
+      <label>
+        Plan Name
+        <input formControlName="planName" name="planName">
+      </label>
+    </div>
+
+    <div class="two-col">
+      <label>
+        Type
+        <select formControlName="insuranceType" name="insuranceType">
+          @for (type of insuranceTypes; track type) {
+            <option [value]="type">{{ type }}</option>
+          }
+<!--          <option *ngFor="let i of insuranceTypes" [value]="i">{{ i }}</option>-->
+        </select>
+      </label>
+      <label>
+        Payer ID
+        <input formControlName="payerId" name="payerId">
+      </label>
+    </div>
+
+    <!-- Contact Information -->
+    <div class="two-col">
+      <label>
+        Claims Email
+        <input type="email" formControlName="claimsEmail" name="claimsEmail">
+      </label>
+      <label>
+        Phone Number
+        <input type="tel" formControlName="phoneNumber" name="phoneNumber">
+      </label>
+    </div>
+
+    <div class="two-col">
+      <label>
+        Fax Number
+        <input type="tel" formControlName="faxNumber" name="faxNumber">
+      </label>
+      <label>
+        Website
+        <input type="url" formControlName="website" name="website">
+      </label>
+    </div>
+
+    <!-- Address Information -->
+    <label>
+      Address Line 1
+      <input formControlName="addressLine1" name="addressLine1">
+    </label>
+    <label>
+      Address Line 2
+      <input formControlName="addressLine2" name="addressLine2">
+    </label>
+
+    <div class="three-col">
+      <label>
+        City
+        <input formControlName="city" name="city">
+      </label>
+      <label>
+        State
+        <input formControlName="state" name="state">
+      </label>
+      <label>
+        Zip Code
+        <input formControlName="zipCode" name="zipCode">
+      </label>
+    </div>
+
+    <label>
+      Country
+      <input formControlName="country" name="country">
+    </label>
+
+    <!-- Notes and Flags -->
+    <label>
+      Notes
+      <textarea formControlName="notes" name="notes" rows="4"></textarea>
+    </label>
+    <div class="two-col">
+      <label class="checkbox-label">
+        <ul>
+          <input type="checkbox" formControlName="authorizationRequired" name="authorizationRequired">
+          <span> Auth Required</span>
+        </ul>
+
+      </label>
+      <label class="checkbox-label">
+        <ul>
+          <input type="checkbox" formControlName="isActive" name="isActive">
+           <span> Active </span>
+        </ul>
+      </label>
+    </div>
+
+
+    <div class="two-col">
+      <div class="two-col">
+        <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>
+        <label></label>
+      </div>
+      <button type="submit" >Create</button>
+    </div>
+
+  </form>
+</div>
+
+<!--<div class="form-container">-->
+<!--  <h2>Add Insurance</h2>-->
+<!--  <form (ngSubmit)="onSubmit()" #form="ngForm">-->
+<!--    &lt;!&ndash; Basic Information &ndash;&gt;-->
+<!--    <div class="two-col">-->
+<!--      <label>-->
+<!--        Name *-->
+<!--        <input [(ngModel)]="insurance.name" name="name" required>-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Plan Name-->
+<!--        <input [(ngModel)]="insurance.planName" name="planName">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="two-col">-->
+<!--      <label>-->
+<!--        Type-->
+<!--        <select [(ngModel)]="insurance.insuranceType" name="insuranceType">-->
+<!--          @for (type of insuranceTypes; track type) {-->
+<!--            <option [value]="type">{{ type }}</option>-->
+<!--          }-->
+<!--        </select>-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Payer ID-->
+<!--        <input [(ngModel)]="insurance.payerId" name="payerId">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Contact Information &ndash;&gt;-->
+<!--    <div class="two-col">-->
+<!--      <label>-->
+<!--        Claims Email-->
+<!--        <input type="email" [(ngModel)]="insurance.claimsEmail" name="claimsEmail">-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Phone Number-->
+<!--        <input type="tel" [(ngModel)]="insurance.phoneNumber" name="phoneNumber">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="two-col">-->
+<!--      <label>-->
+<!--        Fax Number-->
+<!--        <input type="tel" [(ngModel)]="insurance.faxNumber" name="faxNumber">-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Website-->
+<!--        <input type="url" [(ngModel)]="insurance.website" name="website">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Address Information &ndash;&gt;-->
+<!--    <div class="full-width">-->
+<!--      <label>-->
+<!--        Address Line 1-->
+<!--        <input [(ngModel)]="insurance.addressLine1" name="addressLine1">-->
+<!--      </label>-->
+<!--    </div>-->
+<!--    <div class="full-width">-->
+<!--      <label>-->
+<!--        Address Line 2-->
+<!--        <input [(ngModel)]="insurance.addressLine2" name="addressLine2">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="three-col">-->
+<!--      <label>-->
+<!--        City-->
+<!--        <input [(ngModel)]="insurance.city" name="city">-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        State-->
+<!--        <input [(ngModel)]="insurance.state" name="state">-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Zip Code-->
+<!--        <input [(ngModel)]="insurance.zipCode" name="zipCode">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="full-width">-->
+<!--      <label>-->
+<!--        Country-->
+<!--        <input [(ngModel)]="insurance.country" name="country">-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; Notes and Flags &ndash;&gt;-->
+<!--    <div class="full-width">-->
+<!--      <label>-->
+<!--        Notes-->
+<!--        <textarea [(ngModel)]="insurance.notes" name="notes" rows="4"></textarea>-->
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="two-col">-->
+<!--      <label class="checkbox-label">-->
+<!--        <ul>-->
+
+<!--          <input type="checkbox" [(ngModel)]="insurance.authorizationRequired" name="authorizationRequired">-->
+<!--          <span> Auth Required</span>-->
+<!--        </ul>-->
+
+<!--      </label>-->
+
+<!--      <label class="checkbox-label">-->
+<!--        <ul>-->
+<!--          <input type="checkbox" [(ngModel)]="insurance.isActive" name="isActive">-->
+<!--           <span>-->
+<!--          Active-->
+<!--        </span>-->
+
+<!--        </ul>-->
+
+
+<!--      </label>-->
+<!--    </div>-->
+
+<!--    <div class="button-container">-->
+<!--      <button type="submit" [disabled]="form.invalid">Create</button>-->
+<!--    </div>-->
+<!--  </form>-->
+<!--</div>-->
+
+
+<!--<div class="form-container">-->
+<!--  <h2>Add Insurance</h2>-->
+<!--  <form (ngSubmit)="onSubmit()" #form="ngForm">-->
+<!--    <div class="two-col">-->
+<!--      <label>-->
+<!--        Name *-->
+<!--        <input [(ngModel)]="insurance.name" name="name" required>-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Plan Name-->
+<!--        <input [(ngModel)]="insurance.planName" name="planName">-->
+<!--      </label>-->
+
+<!--    </div>-->
+<!--   <div class="two-col">-->
+<!--     <label>-->
+<!--       Type-->
+<!--       <select [(ngModel)]="insurance.insuranceType" name="insuranceType">-->
+<!--         @for (type of insuranceTypes; track type) {-->
+<!--           <option [value]="type">{{ type }}</option>-->
+<!--         }-->
+<!--       </select>-->
+<!--     </label>-->
+<!--     <label>-->
+<!--       Payer ID-->
+<!--       <input [(ngModel)]="insurance.payerId" name="payerId">-->
+<!--     </label>-->
+<!--   </div>-->
+<!--    &lt;!&ndash; Add other fields similarly... &ndash;&gt;-->
+<!--   <div  class="two-col">-->
+<!--     <label>-->
+<!--       Notes-->
+<!--       <input [(ngModel)]="insurance.notes" name="notes">-->
+<!--     </label>-->
+<!--     <label>-->
+<!--       <ul>-->
+<!--         Auth Required-->
+<!--         <input type="checkbox" [(ngModel)]="insurance.authorizationRequired"-->
+<!--                name="authorizationRequired">-->
+<!--       </ul>-->
+<!--     </label>-->
+
+<!--   </div>-->
+
+<!--    <button type="submit" [disabled]="form.invalid">Create</button>-->
+<!--  </form>-->
+<!--</div>-->
