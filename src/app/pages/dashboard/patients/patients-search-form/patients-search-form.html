@@ -1,90 +1,182 @@
 <div class="search-container">
-  <form [formGroup]="form" (ngSubmit)="onSearch()" >
+  <!-- FIX: The form is now simpler and fully reactive (no ngSubmit) -->
+  <form [formGroup]="form">
     <div class="inputs">
       <label>
-        First Name
-        <input formControlName="firstName" type="text" />
-      </label>
-      <label>
-        Last Name
-        <input formControlName="lastName" type="text" />
+        Name
+        <!-- FIX: Combined first and last name into one input -->
+        <input formControlName="name" type="text" placeholder="First and/or Last Name" />
       </label>
       <label>
         DOB
         <input formControlName="dob" type="date" />
       </label>
     </div>
-    <button type="submit" class="btn-search">Search</button>
+    <!-- The search button is no longer needed, but we keep the cancel button -->
     <div class="two-col">
       <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>
       <label></label>
     </div>
   </form>
 
-  <!-- Show error message if there is one -->
+  <!-- The rest of your template (error messages, alphabet buttons, results list) remains the same -->
   @if(errorMsg){
     <div  class="error-msg">
-    {{ errorMsg }}
-  </div>
+      {{ errorMsg }}
+    </div>
   }
-<div class="alphabet-container">
-  <!-- A–Z letter buttons -->
-  @for (letter of letters; track letter) {
-    <button class="alphabet-button" (click)="onLetter(letter)">
-      {{ letter }}
+  <div class="alphabet-container">
+    <button class="alphabet-button-all" (click)="onLetter('All')">
+      {{ 'All' }}
     </button>
-  }
-
+    @for (letter of lettersAlphabetic; track letter) {
+      <button class="alphabet-button" (click)="onLetter(letter)">
+        {{ letter }}
+      </button>
+    }
+  </div>
+  <div class="results-list">
+    @if (results$ | async; as patients) {
+      @if (patients.length > 0) {
+        @for (patient of patients; track patient.id) {
+          <ul class="result-item">
+            <div class="info">
+              {{ patient.firstName }}
+              {{ patient.lastName }}
+              ({{ patient.dateOfBirth | date: 'MM-dd-yyyy' }})
+              – {{ patient.physicianLastName === null ? 'Dr Ryan Good' : patient.physicianJobTitle + " " + patient.physicianFirstName + " " +  patient.physicianLastName }}
+            </div>
+            <div class="actions-buttons">
+              <button class="actions-button">Schedule</button>
+              <button class="actions-button">View</button>
+              <button class="actions-button">Edit</button>
+            </div>
+          </ul>
+        }
+      }
+    }
+  </div>
 </div>
-<div class="results-list">
-  <!-- Results list if results exist -->
-  @if (results.length){
-    @for (patient of results; track patient) {
-      <ul class="result-item">
 
+<!--<div class="search-container">-->
+<!--  <form [formGroup]="form"  >-->
+<!--    <div class="inputs">-->
+<!--      <label>-->
+<!--        First Name-->
+<!--        <input formControlName="firstName" type="text" />-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        Last Name-->
+<!--        <input formControlName="lastName" type="text" />-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        DOB-->
+<!--        <input formControlName="dob" type="date" />-->
+<!--      </label>-->
+<!--    </div>-->
+<!--    <button type="submit" class="btn-search">Search</button>-->
+<!--    <div class="two-col">-->
+<!--      <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>-->
+<!--      <label></label>-->
+<!--    </div>-->
+<!--  </form>-->
 
-        <div class="info">
-          {{ patient.firstName }}
-          {{ patient.lastName }}
-          ({{ patient.dateOfBirth | date: 'MM-dd-yyyy' }})
-          – {{ patient.physicianLastName === null ? 'Dr Jessica Coto' : patient.physicianJobTitle +" "+ patient.physicianFirstName +" "+  patient.physicianLastName }}
-
-        </div>
-        <div class="actions-buttons">
-          <button class="actions-button">Schedule</button>
-          <button class="actions-button"> View</button>
-          <button class="actions-button" >Edit</button>
-        </div>
-      </ul>
-    }}
-
-
-</div>
-
-
-
-
-
-  <!--  <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>-->
-
-<!--  <div class="alpha-buttons">-->
-<!--    <button *ngFor="let L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')" (click)="onLetter(L)">-->
-<!--      {{ L }}-->
-<!--    </button>-->
+<!--  &lt;!&ndash; Show error message if there is one &ndash;&gt;-->
+<!--  @if(errorMsg){-->
+<!--    <div  class="error-msg">-->
+<!--    {{ errorMsg }}-->
 <!--  </div>-->
+<!--  }-->
+<!--<div class="alphabet-container">-->
+<!--  <button class="alphabet-button-all" (click)="onLetter('All')">-->
+<!--    {{ 'All' }}-->
+<!--  </button>-->
+<!--  &lt;!&ndash; A–Z letter buttons &ndash;&gt;-->
+<!--  @for (letter of lettersAlphabetic; track letter) {-->
+<!--    <button class="alphabet-button" (click)="onLetter(letter)">-->
+<!--      {{ letter }}-->
+<!--    </button>-->
+<!--  }-->
 
-<!--  <ul class="results-list" *ngIf="results.length">-->
-<!--    <li *ngFor="let p of results" class="result-item">-->
-<!--      <div class="info">-->
-<!--        {{ p.firstName }} {{ p.lastName }} ({{ p.dob }}) – {{ p.practitioner }}-->
-<!--      </div>-->
-<!--      <div class="actions">-->
-<!--        <button>Schedule</button>-->
-<!--        <button>View</button>-->
-<!--        <button>Edit</button>-->
-<!--      </div>-->
-<!--    </li>-->
-<!--  </ul>-->
+<!--</div>-->
+<!--  <div class="results-list">-->
+<!--    &lt;!&ndash;-->
+<!--      1. Use the 'async' pipe to subscribe to the results$ observable.-->
+<!--      2. Use '; as patients' to store the unwrapped array in a local template variable.-->
+<!--    &ndash;&gt;-->
+<!--    @if (results$ | async; as patients) {-->
+
+<!--      &lt;!&ndash; Now you can check the length of the 'patients' array &ndash;&gt;-->
+<!--      @if (patients.length > 0) {-->
+
+<!--        &lt;!&ndash; Loop over the 'patients' array &ndash;&gt;-->
+<!--        @for (patient of patients; track patient.id) { &lt;!&ndash; Use a unique ID for tracking &ndash;&gt;-->
+<!--          <ul class="result-item">-->
+<!--            <div class="info">-->
+<!--              {{ patient.firstName }}-->
+<!--              {{ patient.lastName }}-->
+<!--              ({{ patient.dateOfBirth | date: 'MM-dd-yyyy' }})-->
+<!--              – {{ patient.physicianLastName === null ? 'Dr Ryan Good' : patient.physicianJobTitle + " " + patient.physicianFirstName + " " +  patient.physicianLastName }}-->
+<!--            </div>-->
+<!--            <div class="actions-buttons">-->
+<!--              <button class="actions-button">Schedule</button>-->
+<!--              <button class="actions-button">View</button>-->
+<!--              <button class="actions-button">Edit</button>-->
+<!--            </div>-->
+<!--          </ul>-->
+<!--        }-->
+<!--      }-->
+<!--    }-->
+<!--  </div>-->
+<!--&lt;!&ndash;<div class="results-list">&ndash;&gt;-->
+<!--&lt;!&ndash;  &lt;!&ndash; Results list if results exist &ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;  @if (results.length){&ndash;&gt;-->
+<!--&lt;!&ndash;    @for (patient of results; track patient) {&ndash;&gt;-->
+<!--&lt;!&ndash;      <ul class="result-item">&ndash;&gt;-->
 
 
-</div>
+<!--&lt;!&ndash;        <div class="info">&ndash;&gt;-->
+<!--&lt;!&ndash;          {{ patient.firstName }}&ndash;&gt;-->
+<!--&lt;!&ndash;          {{ patient.lastName }}&ndash;&gt;-->
+<!--&lt;!&ndash;          ({{ patient.dateOfBirth | date: 'MM-dd-yyyy' }})&ndash;&gt;-->
+<!--&lt;!&ndash;          – {{ patient.physicianLastName === null ? 'Dr Ryan Good' : patient.physicianJobTitle +" "+ patient.physicianFirstName +" "+  patient.physicianLastName }}&ndash;&gt;-->
+
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="actions-buttons">&ndash;&gt;-->
+<!--&lt;!&ndash;          <button class="actions-button">Schedule</button>&ndash;&gt;-->
+<!--&lt;!&ndash;          <button class="actions-button"> View</button>&ndash;&gt;-->
+<!--&lt;!&ndash;          <button class="actions-button" >Edit</button>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+<!--&lt;!&ndash;      </ul>&ndash;&gt;-->
+<!--&lt;!&ndash;    }}&ndash;&gt;-->
+
+
+<!--&lt;!&ndash;</div>&ndash;&gt;-->
+
+
+
+
+
+<!--  &lt;!&ndash;  <div *ngIf="errorMsg" class="error-msg">{{ errorMsg }}</div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;  <div class="alpha-buttons">&ndash;&gt;-->
+<!--&lt;!&ndash;    <button *ngFor="let L of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')" (click)="onLetter(L)">&ndash;&gt;-->
+<!--&lt;!&ndash;      {{ L }}&ndash;&gt;-->
+<!--&lt;!&ndash;    </button>&ndash;&gt;-->
+<!--&lt;!&ndash;  </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;  <ul class="results-list" *ngIf="results.length">&ndash;&gt;-->
+<!--&lt;!&ndash;    <li *ngFor="let p of results" class="result-item">&ndash;&gt;-->
+<!--&lt;!&ndash;      <div class="info">&ndash;&gt;-->
+<!--&lt;!&ndash;        {{ p.firstName }} {{ p.lastName }} ({{ p.dob }}) – {{ p.practitioner }}&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;      <div class="actions">&ndash;&gt;-->
+<!--&lt;!&ndash;        <button>Schedule</button>&ndash;&gt;-->
+<!--&lt;!&ndash;        <button>View</button>&ndash;&gt;-->
+<!--&lt;!&ndash;        <button>Edit</button>&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;    </li>&ndash;&gt;-->
+<!--&lt;!&ndash;  </ul>&ndash;&gt;-->
+
+
+<!--</div>-->

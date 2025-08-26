@@ -1,0 +1,155 @@
+.search-container {
+  padding: 0.25rem;
+  font-family: sans-serif;
+  background:var(--color-whisper-10) ;
+
+  form {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1rem;
+
+    .inputs {
+      display: flex;
+      flex-direction: row;
+      gap: 0.5rem;
+
+      label {
+        display: flex;
+        flex-direction: column;
+        font-weight: 500;
+
+        input {
+          margin-top: 0.25rem;
+          //padding: 0.5rem;
+          height: 2.5rem;       // FIXED HEIGHT
+          padding: 0 0.5rem;    // horizontal padding only
+          border: 1px solid #ccc;
+          border-radius: 4px;
+        }
+      }
+      //
+    }
+
+    .btn-search {
+      margin-left: auto;
+      //padding: 0.5rem 1rem;
+      height: 2.5rem;           // MATCH INPUT HEIGHT
+      padding: 0 1rem;          // horizontal padding only
+      background: #3f51b5;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+
+      &:hover {
+        background: #303f9f;
+      }
+    }
+  }
+
+  .error-msg {
+    color: crimson;
+    margin-top: 0.5rem;
+  }
+
+
+  .alphabet-container {
+    display: inline-flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: start;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    background-color: #f7fafc;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    max-width: 900px;
+    margin: 1rem auto;
+  }
+
+  .alphabet-button {
+    /* Sizing and Box Model */
+    width: 1.75rem;  /* 48px */
+    height: 1.75rem; /* 48px */
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.5rem; /* 8px */
+
+    /* Typography */
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7625rem; /* 18px */
+    font-weight: 600;
+    color: #2d3748;
+
+    /* Visuals and Interaction */
+    background-color: #ffffff;
+    cursor: pointer;
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    transition: all 0.2s ease-in-out;
+
+    /* Flexbox for centering content */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .alphabet-button:hover,.alphabet-button-all:hover {
+    /* Hover state for feedback */
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+  }
+
+  .alphabet-button:active {
+    /* Active state for click feedback */
+    transform: translateY(0);
+    box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  }
+  .alphabet-button-all {
+    //background-color: #3f51b5; // background: #3f51b5;
+    background:var(--color-whisper-10) ;
+  }
+
+
+}
+
+.results-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  background: var(--color-whisper-10);
+
+  .result-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem; // Increased padding for better vertical spacing
+    border-bottom: 1px solid #eee;
+
+    .actions-buttons {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem; // This correctly adds space between buttons
+
+      .actions-button {
+        padding: 0.4rem 0.8rem; // Gives buttons a better size
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        background-color: #ffffff;
+        color: #374151; // Darker text for good contrast
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+
+        // CORRECTED: Use '&:hover' to style the button itself on hover
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+          border-color: #4f46e5; // A nice indigo for hover
+          color: #4f46e5;
+        }
+      }
+    }
+  }
+}

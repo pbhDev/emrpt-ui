@@ -71,6 +71,18 @@ export class EmployeeService {
     return this.http.get<EmployeeDto[]>(`${this.base}/search`, { params });
   }
 
+  searchByName(name: string | null, dob: string | null): Observable<EmployeeDto[]> {
+    let params = new HttpParams();
+    if (name) {
+      params = params.set('name', name);
+    }
+    if (dob) {
+      params = params.set('dob', dob);
+    }
+
+    return this.http.get<EmployeeDto[]>(`${this.base}/search-by-name`, { params });
+  }
+
   // getAllEmployees(): Observable<EmployeeDto[]> {
   //   return this.http.get<EmployeeDto[]>(`${this.base}/all-employees`);
   //
@@ -89,6 +101,10 @@ export class EmployeeService {
 
     // perform GET with params
     return this.http.get<Page<EmployeeDto>>(`${this.base}/all-employees`, { params });
+  }
+  delete(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.base}/employees/${id}`);
+
   }
 }
 

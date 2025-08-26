@@ -34,6 +34,11 @@ export interface PatientDto {
   // Add array of insurances only if you're supporting it at creation time
   insurances?: InsuranceDto[];
   insuranceID: string;
+
+  //Primary Care Physician
+  physicianJobTitle: string,
+  physicianFirstName: string,
+  physicianLastName: string
 }
 
 export interface PatientInsuranceDto {
@@ -56,19 +61,38 @@ export class PatientService {
     return this.http.get<PatientDto>(`${this.base}/${id}`);
   }
 
-
-  search(firstName: string, lastName: string, dob: string): Observable<PatientDto[]> {
-    // If the search term is empty, return an empty array immediately
-    if (!firstName.trim() && !lastName.trim() && !dob.trim()) {
-      return of([]);
+  /**
+   * Searches for patients by a combined name and/or date of birth.
+   */
+  // FIX: Updated method signature and params
+  search(name: string | null, dob: string | null): Observable<PatientDto[]> {
+    let params = new HttpParams();
+    if (name) {
+      params = params.set('name', name);
+    }
+    if (dob) {
+      params = params.set('dob', dob);
     }
 
-    const params = new HttpParams().set('firstName', firstName.trim())
-      .set('lastName', lastName.trim()).set('dob', dob.trim());
-    // const params = new HttpParams().set('name', name.trim())
-    //   .set('dob', dob.trim());
-
     return this.http.get<PatientDto[]>(`${this.base}/search`, { params });
+  }
+
+  // search(firstName: string, lastName: string, dob: string): Observable<PatientDto[]> {
+  //   // If the search term is empty, return an empty array immediately
+  //   if (!firstName.trim() && !lastName.trim() && !dob.trim()) {
+  //     return of([]);
+  //   }
+  //
+  //   const params = new HttpParams().set('firstName', firstName.trim())
+  //     .set('lastName', lastName.trim()).set('dob', dob.trim());
+  //   // const params = new HttpParams().set('name', name.trim())
+  //   //   .set('dob', dob.trim());
+  //
+  //   return this.http.get<PatientDto[]>(`${this.base}/search`, { params });
+  // }
+
+  all(): Observable<PatientDto[]> {
+    return this.http.get<PatientDto[]>(this.base);
   }
 
   update(id: string, patient: PatientDto): Observable<PatientDto> {

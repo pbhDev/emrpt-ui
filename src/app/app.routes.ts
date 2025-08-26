@@ -11,6 +11,7 @@ import {InsuranceAddForm} from './pages/dashboard/insurance/insurance-add-form/i
 import {PatientsSearchForm} from './pages/dashboard/patients/patients-search-form/patients-search-form';
 import {PatientsAddForm} from './pages/dashboard/patients/patients-add-form/patients-add-form';
 import {Scheduling} from './pages/dashboard/scheduling/scheduling';
+import {EmployeeSearchForm} from './pages/dashboard/employee-search-form/employee-search-form';
 
 
 export const routes: Routes = [
@@ -32,7 +33,8 @@ export const routes: Routes = [
       // Future child routes:
       // { path: '', redirectTo: 'overview', pathMatch: 'full' },
       // { path: 'overview', component: OverviewComponent },
-      { path: 'employees', component: EmployeeCreate },
+      { path: 'employees-search', component: EmployeeSearchForm },
+      { path: 'employees-add', component: EmployeeCreate },
       { path: 'scheduling', component: Scheduling },
       { path: 'insurance',
         children:[

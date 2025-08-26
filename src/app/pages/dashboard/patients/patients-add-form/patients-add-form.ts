@@ -16,6 +16,7 @@ import {TokenInterceptor} from '../../../../core/token.interceptor';
 import {PatientDto, PatientService} from '../../../../core/patient.service';
 import {debounceTime, distinctUntilChanged, map, Observable, of, switchMap} from 'rxjs';
 import {catchError} from 'rxjs/operators';
+import { bootstrapPatients } from './patientsDataBootStrap';
 
 @Component({
   selector: 'app-patient-add-form',
@@ -35,7 +36,7 @@ export class PatientsAddForm implements OnInit {
  // @Output() formSelectedAfterSubmit = new EventEmitter<string>();
   // properties for the search functionality
   insuranceSearchCtrl = new FormControl('');
-  filteredInsurances$!: Observable<InsuranceDto[]>
+  filteredInsurances$!: Observable<InsuranceDto[]>;
   constructor(
     private fb: FormBuilder,
     private patientSvc: PatientService,
@@ -103,14 +104,7 @@ export class PatientsAddForm implements OnInit {
       map(response => Array.isArray(response) ? response : [])
     );
 
-    // // load insurances for dropdown
-    // this.insuranceSvc.all().subscribe({
-    //   next: (response: InsuranceDto[]) => {
-    //     // The response is now the array itself
-    //     this.insurances = response;
-    //   },
-    //   error: err => console.error(err)
-    // });
+
     console.log(this.insurances);
   }
 
@@ -131,9 +125,7 @@ export class PatientsAddForm implements OnInit {
     this.insuranceSearchCtrl.setValue('');
   }
 
-  // sendDataToMain(data:string){
-  //   this.formSelectedAfterSubmit.emit(data);
-  // }
+
 
   // Add this getter for easier access to the FormArray in the template
   get insurancesFormArray() {
@@ -172,6 +164,27 @@ export class PatientsAddForm implements OnInit {
       error: err => {
         console.error(err);
         // show error feedback on form if desired
+      }
+    });
+  }
+
+
+  /**
+   * A helper method to populate the database with 20 mock patients.
+   * This should be triggered by a temporary button in the UI.
+   * Once used, the button and this method call can be commented out or removed.
+   */
+  runBootstrap() {
+    bootstrapPatients(this.patientSvc).subscribe({
+      next: (createdPatients) => {
+        console.log(`Successfully created ${createdPatients.length} patients!`);
+        alert(`Successfully created ${createdPatients.length} patients!`);
+        // Navigate back to the previous page after success
+        this.location.back();
+      },
+      error: (err) => {
+        console.error('An error occurred during patient bootstrapping:', err);
+        alert('An error occurred during patient bootstrapping. Check the console for details.');
       }
     });
   }

@@ -1,0 +1,115 @@
+<div class="search-container">
+  <form [formGroup]="form">
+    <div class="inputs">
+      <label>
+        Name
+        <input formControlName="name" type="text" placeholder="First and/or Last Name" />
+      </label>
+      <!-- FIX: Changed DOB input to a Role input to match backend capabilities -->
+<!--      <label>-->
+<!--        Role-->
+<!--        <input formControlName="roleName" type="text" placeholder="e.g., ADMIN" />-->
+<!--      </label>-->
+    </div>
+    <div class="two-col">
+      <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>
+      <label></label>
+    </div>
+  </form>
+
+  @if(errorMsg){
+    <div  class="error-msg">
+      {{ errorMsg }}
+    </div>
+  }
+  <div class="alphabet-container">
+    <button class="alphabet-button-all" (click)="onLetter('All')">
+      {{ 'All' }}
+    </button>
+    @for (letter of lettersAlphabetic; track letter) {
+      <button class="alphabet-button" (click)="onLetter(letter)">
+        {{ letter }}
+      </button>
+    }
+  </div>
+  <div class="results-list">
+    @if (results$ | async; as employees) {
+      @if (employees.length > 0) {
+        @for (employee of employees; track employee.id) {
+          <ul class="result-item">
+            <div class="info">
+              {{ employee.firstName }}
+              {{ employee.lastName }}
+              - {{ employee.roleName }}
+            </div>
+            <div class="actions-buttons">
+              <button class="actions-button">View</button>
+              <button class="actions-button">Edit</button>
+              <!-- This button is correctly wired -->
+              <button class="actions-button" (click)="onDelete(employee.id)">Delete</button>
+            </div>
+          </ul>
+        }
+      }
+    }
+  </div>
+</div>
+<!--<div class="search-container">-->
+<!--  &lt;!&ndash; FIX: The form is now simpler and fully reactive (no ngSubmit) &ndash;&gt;-->
+<!--  <form [formGroup]="form">-->
+<!--    <div class="inputs">-->
+<!--      <label>-->
+<!--        Name-->
+<!--        &lt;!&ndash; FIX: Combined first and last name into one input &ndash;&gt;-->
+<!--        <input formControlName="name" type="text" placeholder="First and/or Last Name" />-->
+<!--      </label>-->
+<!--      <label>-->
+<!--        DOB-->
+<!--        <input formControlName="dob" type="date" />-->
+<!--      </label>-->
+<!--    </div>-->
+<!--    &lt;!&ndash; The search button is no longer needed, but we keep the cancel button &ndash;&gt;-->
+<!--    <div class="two-col">-->
+<!--      <button type="button" (click)="onCancel()" class="cancel-button" >Cancel</button>-->
+<!--      <label></label>-->
+<!--    </div>-->
+<!--  </form>-->
+
+<!--  &lt;!&ndash; The rest of your template (error messages, alphabet buttons, results list) remains the same &ndash;&gt;-->
+<!--  @if(errorMsg){-->
+<!--    <div  class="error-msg">-->
+<!--      {{ errorMsg }}-->
+<!--    </div>-->
+<!--  }-->
+<!--  <div class="alphabet-container">-->
+<!--    <button class="alphabet-button-all" (click)="onLetter('All')">-->
+<!--      {{ 'All' }}-->
+<!--    </button>-->
+<!--    @for (letter of lettersAlphabetic; track letter) {-->
+<!--      <button class="alphabet-button" (click)="onLetter(letter)">-->
+<!--        {{ letter }}-->
+<!--      </button>-->
+<!--    }-->
+<!--  </div>-->
+<!--  <div class="results-list">-->
+<!--    @if (results$ | async; as employees) {-->
+<!--      @if (employees.length > 0) {-->
+<!--        @for (employee of employees; track employee.id) {-->
+<!--          <ul class="result-item">-->
+<!--            <div class="info">-->
+<!--              {{ employee.firstName }}-->
+<!--              {{ employee.lastName }}-->
+<!--              ({{ employee.dateOfBirth | date: 'MM-dd-yyyy' }})-->
+<!--              – {{ employee.roleName === null ? 'Staff' : employee.roleName }}-->
+<!--            </div>-->
+<!--            <div class="actions-buttons">-->
+<!--              <button class="actions-button">View</button>-->
+<!--              <button class="actions-button">Edit</button>-->
+<!--              <button class="actions-button" (click)="onDelete(employee.id)">Delete</button>-->
+<!--            </div>-->
+<!--          </ul>-->
+<!--        }-->
+<!--      }-->
+<!--    }-->
+<!--  </div>-->
+<!--</div>-->

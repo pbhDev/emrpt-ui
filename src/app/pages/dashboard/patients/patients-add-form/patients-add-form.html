@@ -1,5 +1,22 @@
 <div class="form-container">
   <h2>Add New Patient</h2>
+  <!-- ... your existing form fields ... -->
+
+<!--  <div class="form-actions">-->
+<!--    <button type="button" (click)="onSubmit()">Create Patient</button>-->
+<!--    <button type="button" (click)="onCancel()">Cancel</button>-->
+<!--  </div>-->
+
+  <!--
+    DEVELOPMENT ONLY: Temporary button to bootstrap mock patient data.
+    This entire div can be commented out or removed for production.
+  -->
+  <div style="margin-top: 2rem; padding: 1rem; border: 2px dashed red; text-align: center;">
+    <h3 style="margin-top: 0;">Dev Tools</h3>
+    <p>This will add 20 mock patients to the database.</p>
+    <button type="button" (click)="runBootstrap()">Add 20 Mock Patients</button>
+  </div>
+
   <form [formGroup]="form" (ngSubmit)="onSubmit()">
 
     <h3>Demographics</h3>

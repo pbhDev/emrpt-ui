@@ -90,7 +90,9 @@
           </button>
           <ul  >
             @if(menuOpen().menuOpenManagement){
-              <li routerLink="/dashboard/employees"> Add Employee</li>
+              <li routerLink="/dashboard/employees-search"> Search Employee</li>
+              <li routerLink="/dashboard/employees-add"> Add Employee</li>
+
               <li (click)="onSelect('edit')">Edit Employee</li>
               <li (click)="onSelect('delete')">Delete Employee</li>
               <li  routerLink="/dashboard/insurance/new">Add Insurance</li>
